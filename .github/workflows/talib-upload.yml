@@ -1,0 +1,21 @@
+name: Neue Fassung
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/talib-upload.yml']
+permissions:
+  contents: write
+jobs:
+  u:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git fetch --depth 1 https://github.com/ySAKURAe/SAKURA-Web 92666e5b924dbd64b8bc84c9a3e655669ff3e01f
+          git checkout FETCH_HEAD -- APP_DE
+          mv -f APP_DE/* .
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Willkommenstext: Lernen beim Shaykh"
+          git push
