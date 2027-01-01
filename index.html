@@ -1144,6 +1144,7 @@ body::before,body::after{display:none}
 .mv-card{position:relative;width:100%;max-width:400px;margin:auto;padding:30px 24px 22px;border:1px solid var(--border);border-radius:28px;background:var(--b70);text-align:center;animation:rvPop .45s cubic-bezier(.22,1,.36,1)}
 .mv-card h3{font:500 21px/1.3 Cinzel,Kapitale,'Alegreya Sans',Zeichen,Honor,serif;color:var(--gold2);padding:0 34px;text-wrap:balance}.mv-card p{margin:10px auto 0;font-size:16.5px;line-height:1.5;color:var(--t25);text-wrap:balance}
 .mv-qr{display:block;width:min(100%,302px);height:auto;margin:20px auto 4px;border-radius:20px;animation:mvIn .6s cubic-bezier(.2,.9,.25,1) both}@keyframes mvIn{from{opacity:0;clip-path:inset(50% round 20px)}to{clip-path:inset(0 round 20px)}}
+.mv-pick{display:grid;gap:12px;margin:20px 0 6px}.mv-pick button{display:block;width:100%;padding:16px 18px;border:1px solid rgba(178,132,48,.6);border-radius:16px;background:none;color:inherit;font:inherit;text-align:center;cursor:pointer;transition:transform .3s cubic-bezier(.3,1.6,.45,1)}.mv-pick button:active{transform:scale(.97)}.mv-pick b{display:block;font-size:19px;line-height:1.3}.mv-pick small{display:block;text-wrap:balance;margin-top:3px;font-size:15.5px;line-height:1.4;opacity:.85}.mv-pick .all{background:linear-gradient(135deg,#f3dc9c,#d9ae52);border-color:transparent;color:#1c1406}
 .mv-row{display:flex;gap:10px;margin-top:18px}.mv-row button{flex:1;min-height:50px;padding:0 12px;border:1px solid var(--border);border-radius:16px;background:none;color:var(--text);font:700 16.5px/1.2 'Alegreya Sans',Zeichen,Honor,sans-serif;cursor:pointer;transition:transform .2s cubic-bezier(.3,1.6,.45,1),background-color .2s}.mv-row button:active{transform:scale(.96)}
 .mv-row .mv-main{background:var(--gf2);border-color:var(--gold2);color:var(--t26)}
 .mv-have{min-height:44px;margin-top:8px;background:none;border:0;color:var(--muted);font:inherit;font-size:15px;cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--t33)}
@@ -1576,7 +1577,7 @@ body::before,body::after{display:none}
         </button>
         <button class="hdd-item" data-install onclick="closeAllHdd();installApp()">
           <span class="hdd-ic"><svg viewBox="0 0 24 24"><path d="M12 4v10M8 11l4 4 4-4M5 19h14"/></svg></span>
-          <span class="hdd-tx"><b>Als App installieren</b><small>Für Handy und Computer, auch ohne Internet</small></span>
+          <span class="hdd-tx"><b>Als App installieren</b><small>Alles mit einem Klick oder nur der Wegweiser</small></span>
         </button>
         <button class="hdd-item" onclick="closeAllHdd();openMove()">
           <span class="hdd-ic"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1.300"/><rect x="14" y="4" width="6" height="6" rx="1.300"/><rect x="4" y="14" width="6" height="6" rx="1.300"/><path d="M14 14h2.500v2.500M20 14v2.500M14 20h2.500M20 19.500v.5"/></svg></span>
@@ -5094,14 +5095,16 @@ const INSTALL=(()=>{
     if(/android/i.test(u))return t.and; if(ff)return /windows/i.test(u)?t.ffw:t.ff; if(/macintosh/i.test(u)&&/safari/i.test(u)&&!/chrome|chromium|edg|opr/i.test(u))return t.mac; return t.desk; }
   return{ios,solo,words:l=>W[l]||W.en,steps,can:()=>!!ask,async go(l,show){ if(ask){const a=ask;ask=null;try{await a.prompt();await a.userChoice;return;}catch(e){}} show(W[l]||W.en,steps(l)); }};
 })();
-function installApp(){INSTALL.go("de",installSheet);}
+// first the choice: everything in one tap, or the roadmap alone
+function installApp(){const st=INSTALL.steps("de"),w=INSTALL.words("de");if(!INSTALL.can()&&(st===w.web||st===w.ff))return installSheet(w,st);
+  showMove(`<h3>Was möchtest du installieren?</h3><div class="mv-pick"><button class="all" onclick="installPick('all')"><b>Alles installieren</b><small>Wegweiser mit Fawāʾid, Miqāt, Layl und QUWWA</small></button><button onclick="installPick('one')"><b>Nur der Wegweiser</b><small>Ohne die vier Begleit-Apps</small></button></div><button class="mv-have" onclick="closeMove()">Nicht jetzt</button>`);}
+function installPick(k){try{localStorage.setItem("talib_install",k);}catch(e){}if(k==="all"&&window.loadCompanions)loadCompanions();if(INSTALL.can())closeMove();INSTALL.go("de",installSheet);}
 function installSheet(t,st){
   const web=st===t.web,moved=INSTALL.ios&&Object.keys(progressData).length;
   showMove(`<h3>${t.b}</h3><p>${t.s}</p><ol class="mv-st">${st.map(s=>`<li>${esc(s)}</li>`).join("")}</ol>${web?`<p><a href="${HOME}">${HOME.replace("https://","")}</a></p>`:""}${moved?'<p class="mv-hint">Startet die App leer, hol deinen Fortschritt mit „Fortschritt umziehen“ herüber: hier „Link kopieren“, dort „Link einfügen“.</p>':""}<div class="mv-row"><button class="mv-main" onclick="closeMove()">${t.ok}</button></div><button class="mv-have" onclick="closeMove();downloadApp()">Lieber als Datei speichern</button>`);
 }
 // arriving from the landing page: the browser only opens its dialog after a tap here
-function installFromLink(){const t=INSTALL.words("de");if(INSTALL.solo()){closeMove();_waiting=false;return;}
-  if(INSTALL.can())showMove(`<h3>${t.b}</h3><p>${t.s}</p><div class="mv-row"><button class="mv-main" onclick="closeMove();installApp()">Installieren</button><button onclick="closeMove()">Nicht jetzt</button></div>`);else installSheet(t,INSTALL.steps("de"));}
+function installFromLink(){if(INSTALL.solo()){closeMove();_waiting=false;return;}installApp();}
 
 /* ═══ MOVE TO ANOTHER DEVICE ═══
    Everything that is marked fits into one address of digits: status of every text, reviews, choices.
@@ -5239,7 +5242,7 @@ if(_waiting)setTimeout(()=>{if(START!=="#install"){moveFromHash(START);return;}t
     if(!okProto||!topLevel)return;
 
     const m=document.createElement("link");m.rel="manifest";m.href="manifest.webmanifest";document.head.appendChild(m);
-    if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{}); // needs sw.js next to this file
+    if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});/* Begleit-Apps fuer den Offline-Betrieb mitladen, sobald diese Seite als App installiert ist (ausser bei "nur der Wegweiser") */(()=>{try{if(!("serviceWorker"in navigator)||self!==top||location.protocol==="file:")return;let done=0;const go=()=>{if(done++)return;for(const a of["FAWAAID","MIQAAT","LAYL","QUWWA"])navigator.serviceWorker.register("../"+a+"/sw.js",{scope:"../"+a+"/"}).then(r=>r.update()).catch(()=>{done=0})},auto=()=>{let w="";try{w=localStorage.getItem("talib_install")||""}catch(e){}if(w!=="one")go()};window.loadCompanions=go;addEventListener("appinstalled",auto);if(matchMedia("(display-mode: standalone)").matches||navigator.standalone)setTimeout(auto,4000)}catch(e){}})(); // needs sw.js next to this file
   }catch(e){/* PWA optional — never block the app */}
 })();
 </script>
