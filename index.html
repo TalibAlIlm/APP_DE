@@ -1418,6 +1418,47 @@ body::before,body::after{display:none}
 [data-theme=light] .fl .leaf{fill:#8a8a45}[data-theme=light] .vine path{stroke:#c39a4c}
 [data-theme=light] #search-input{background:#fcf6e8}[data-theme=light] #search-results{background:#fcf6e8}
 
+/* ═══ one file for all apps ═══ */
+#kp{position:fixed;inset:0;z-index:99998;display:flex;padding:18px;background:var(--ia-dim);overflow-y:auto;opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s}
+#kp.on{opacity:1;visibility:visible;transition:opacity .25s}
+#kp .kp-c{position:relative;box-sizing:border-box;width:100%;max-width:390px;margin:auto;padding:30px 24px 16px;border:1px solid var(--ia-line);border-radius:var(--ia-r,28px);background:var(--ia-bg);color:var(--ia-ink);text-align:center;font-size:17.5px;line-height:1.45;letter-spacing:0;text-transform:none;transform:translateY(26px) scale(.97);transition:transform .45s cubic-bezier(.2,.9,.22,1)}
+#kp.on .kp-c{transform:none}
+#kp h2{margin:0 0 6px;padding:0;font-family:var(--ia-h,inherit);font-weight:var(--ia-hw,600);font-size:25px;line-height:1.25;letter-spacing:0;color:var(--ia-key);text-align:center}
+#kp p{margin:0 auto;color:var(--ia-soft);font-size:17px;line-height:1.45;text-align:center;text-wrap:balance}#kp p b{color:var(--ia-ink);font-weight:600}
+#kp .kp-n{display:grid;grid-template-columns:repeat(auto-fit,minmax(62px,1fr));gap:8px;margin:20px 0}
+#kp .kp-n div{padding:12px 2px 10px;border:1px solid var(--ia-line);border-radius:var(--ia-b,16px);font-size:15px;line-height:1.2;color:var(--ia-soft)}#kp .kp-n b{display:block;margin-bottom:3px;font-family:var(--ia-h,inherit);font-weight:var(--ia-hw,600);font-size:27px;line-height:1.1;color:var(--ia-key)}
+#kp .kp-h{margin:14px 0 18px;padding:12px 14px;border-radius:var(--ia-b,16px);background:var(--ia-chip);color:var(--ia-ink);font-size:16px;text-align:left;text-wrap:pretty}
+#kp button{display:block;box-sizing:border-box;width:100%;min-height:52px;margin:0;padding:0 12px;border:0;border-radius:var(--ia-b,17px);background:none;color:var(--ia-soft);font:inherit;font-size:17px;font-weight:600;letter-spacing:0;text-transform:none;cursor:pointer;box-shadow:none;transition:transform .3s cubic-bezier(.3,1.6,.45,1)}
+#kp .kp-go{background:var(--ia-key);color:var(--ia-on);font-weight:700;font-size:18px}#kp button:active{transform:scale(.97)}#kp button:focus-visible{outline:2px solid var(--ia-key);outline-offset:3px}
+#kp .kp-go+button{margin-top:6px}#kp .kp-m{margin:12px 0 0;font-size:15px}
+#kp .kp-ok{width:84px;height:84px;margin:0 auto 12px;display:block;overflow:visible}#kp .kp-ok path{fill:none;stroke:var(--ia-key);stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}#kp .kp-ok .kp1{animation:kpA .8s cubic-bezier(.3,1.4,.45,1) both}#kp .kp-ok .kp2{animation:kpB .8s cubic-bezier(.3,1.4,.45,1) both}#kp .kp-ok .kp3{stroke-width:3;stroke-dasharray:1 2;animation:kpK .45s .5s cubic-bezier(.4,0,.2,1) both}
+@keyframes kpA{from{transform:scale(.3) rotate(-90deg);opacity:0}}@keyframes kpB{from{transform:scale(.3) rotate(135deg);opacity:0}to{transform:rotate(45deg)}}@keyframes kpK{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+#bk small{display:block;margin-top:5px;font-size:15.5px;line-height:1.35;color:var(--ia-soft);font-family:inherit;font-weight:400;font-style:normal}
+#bk.ok p{transform:none!important}#bk.ok p{margin:0}#bk.ok div{display:none}
+@media print{#kp{display:none!important}}@media(prefers-reduced-motion:reduce){#kp,#kp *{transition:none!important;animation:none!important}#kp .kp-ok .kp2{transform:rotate(45deg)}}
+@media(max-width:350px){#kp .kp-n{grid-template-columns:1fr 1fr}}
+/* ═══ recite ═══ */
+#rec-modal{position:fixed;inset:0;z-index:7300;background:var(--b86);display:none;align-items:center;justify-content:center;padding:18px;overflow-y:auto;--v:0}#rec-modal.show{display:flex;animation:rvFade .3s ease}
+.rec-c{padding:28px 20px 18px!important}.rec-p{min-height:26px}.rec-p.bad{color:var(--t11)!important}
+.rec-m{position:relative;width:188px;height:188px;margin:14px auto 0;display:grid;place-items:center}
+.rec-m svg{pointer-events:none}.rec-m>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.rec-m>svg path{fill:none;stroke:var(--gold);stroke-width:.9;transform-box:view-box;transition:stroke-width .3s}.rec-m>svg{transition:transform .9s cubic-bezier(.3,1.3,.45,1)}
+#rec-modal[data-s=on] .rec-m>svg{animation:recTurn 24s linear infinite}@keyframes recTurn{to{transform:rotate(360deg)}}#rec-modal[data-s=on] .rec-m>svg path{stroke-width:1.5}
+.rec-l{position:absolute;inset:34px;border-radius:50%;background:var(--gold2);opacity:calc(var(--v)*.28);transform:scale(calc(1 + var(--v)*.62));pointer-events:none}.rec-l.two{opacity:calc(var(--v)*.16);transform:scale(calc(1 + var(--v)*1.05))}
+.rec-b{position:relative;width:92px;height:92px;border:0;border-radius:50%;background:var(--gf2);color:var(--t26);display:grid;place-items:center;cursor:pointer;transition:transform .35s cubic-bezier(.3,1.6,.45,1),border-radius .4s;-webkit-tap-highlight-color:transparent}.rec-b:active{transform:scale(.92)}.rec-b:disabled{opacity:.6}.rec-b .ico{width:40px;height:40px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:opacity .2s,transform .3s}
+.rec-b::after{content:"";position:absolute;width:30px;height:30px;border-radius:7px;background:currentColor;opacity:0;transform:scale(.3);transition:opacity .2s,transform .35s cubic-bezier(.3,1.6,.45,1)}#rec-modal[data-s=on] .rec-b .ico{opacity:0;transform:scale(.5)}#rec-modal[data-s=on] .rec-b::after{opacity:1;transform:none}
+.rec-b:focus-visible,.rec-pl:focus-visible,.rec-d:focus-visible,.rec-o:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+.rec-t{height:0;overflow:hidden;font:500 27px/1.2 Cinzel,Kapitale,'Alegreya Sans',serif;font-variant-numeric:tabular-nums lining-nums;color:var(--gold2);transition:height .35s}.rec-w{display:block;width:100%;height:0;transition:height .35s}#rec-modal[data-s=on] .rec-t{height:36px}#rec-modal[data-s=on] .rec-w{height:44px;margin-top:6px}#rec-modal[data-s=on] .rec-a,#rec-modal[data-s=on] .rec-f{display:none}
+.rec-a{display:grid;gap:8px;margin-top:10px}.rec-a:empty{display:none}
+.rec-i{display:flex;align-items:center;gap:10px;padding:9px 4px 9px 9px;border:1px solid var(--border);border-radius:18px;text-align:left;color:var(--text)}.rec-i.new{border-color:var(--gold)}
+.rec-pl{flex:none;width:46px;height:46px;display:grid;place-items:center;border:1px solid var(--gold);border-radius:50%;background:none;color:var(--gold2);cursor:pointer;transition:transform .3s cubic-bezier(.3,1.6,.45,1),background-color .2s,color .2s}.rec-i.new .rec-pl{background:var(--gf2);color:var(--t26)}.rec-pl:active{transform:scale(.9)}.rec-pl svg{width:24px;height:24px}.rec-pl svg path{fill:currentColor;stroke:none}.rec-pl .rp2,.rec-i.on .rec-pl .rp1{display:none}.rec-i.on .rec-pl .rp2{display:block}
+.rec-g{flex:1;min-width:0}.rec-s{display:flex;justify-content:space-between;gap:8px;font-size:15.5px;line-height:1.3}.rec-s b{font-weight:500}.rec-s span{color:var(--muted);font-variant-numeric:tabular-nums lining-nums}
+.rec-o{display:flex;align-items:center;gap:1.5px;height:32px;cursor:pointer;touch-action:none}.rec-o i{flex:1 1 0;min-width:0;height:calc(var(--h)*100%);border-radius:1.5px;background:var(--muted);opacity:.5;pointer-events:none}.rec-o i.k{background:var(--gold2);opacity:1}
+.rec-d{flex:none;width:40px;height:46px;border:0;background:none;color:var(--muted);font-size:15px;cursor:pointer}.rec-u{display:flex;align-items:center;justify-content:space-between;min-height:58px;padding:0 8px 0 18px;border:1px dashed var(--border);border-radius:18px;color:var(--muted);font-size:16px}.rec-u button{min-height:44px;padding:0 12px;border:0;background:none;color:var(--gold2);font:inherit;font-weight:700;cursor:pointer}
+.rec-f{margin-top:14px;font-size:15px;line-height:1.4;color:var(--muted);text-wrap:balance}
+.rv-links button{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:1px solid var(--gold);border-radius:22px;background:none;color:var(--gold2);font:inherit;font-size:15px;cursor:pointer;transition:background-color .2s}.rv-links button .ico{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#btn-rec{grid-column:1/-1;justify-content:center;border-color:var(--gold);color:var(--gold2);font:inherit;font-size:16px;background:none;cursor:pointer;width:100%}#btn-rec .ico{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}#btn-rec[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){.rec-m>svg{animation:none!important}.rec-l{display:none}}
+#kp{--ia-soft:var(--t25);--ia-chip:var(--b27);--ia-dim:var(--b86);--ia-h:Cinzel,Kapitale,"Alegreya Sans",Zeichen,Honor,serif;--ia-hw:500;--ia-bg:var(--v10);--ia-ink:var(--v11);--ia-line:var(--v12);--ia-key:var(--v3);--ia-on:var(--v13)}
 </style>
 <meta name="theme-color" content="#0c0904">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1579,6 +1620,10 @@ body::before,body::after{display:none}
           <span class="hdd-ic"><svg viewBox="0 0 24 24"><path d="M12 4v10M8 11l4 4 4-4M5 19h14"/></svg></span>
           <span class="hdd-tx"><b>Als App installieren</b><small>Alles mit einem Klick oder nur der Wegweiser</small></span>
         </button>
+        <button class="hdd-item" onclick="closeAllHdd();BACKUP.open()">
+          <span class="hdd-ic"><svg viewBox="0 0 24 24"><path d="M12 3.500l7.500 2.800v5.200c0 4.300-3 7.600-7.500 9-4.500-1.400-7.500-4.700-7.500-9V6.300z"/><path d="M8.700 12l2.400 2.400 4.300-4.600"/></svg></span>
+          <span class="hdd-tx"><b>Alles sichern</b><small>Eine Datei für alle Apps</small></span>
+        </button>
         <button class="hdd-item" onclick="closeAllHdd();openMove()">
           <span class="hdd-ic"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1.300"/><rect x="14" y="4" width="6" height="6" rx="1.300"/><rect x="4" y="14" width="6" height="6" rx="1.300"/><path d="M14 14h2.500v2.500M20 14v2.500M14 20h2.500M20 19.500v.5"/></svg></span>
           <span class="hdd-tx"><b>Fortschritt umziehen</b><small>Per QR-Code auf ein anderes Gerät</small></span>
@@ -1641,6 +1686,7 @@ body::before,body::after{display:none}
     <a class="pbtn" id="btn-video" href="#" target="_blank" rel="noopener"><span class="icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.600"/><path class="dot" d="M10.300 8.900v6.200l5-3.100z"/></svg></span>Aufnahme</a>
     <a class="pbtn" id="btn-note"  href="#" target="fawaaid"><span class="icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19l1-4.300L15.300 5.400a1.500 1.500 0 0 1 2.100 0l1.200 1.200a1.500 1.500 0 0 1 0 2.100L9.300 18zM13.700 7l3.300 3.300"/></svg></span>Notizen<b id="note-n"></b></a>
     <a class="pbtn" id="btn-info"  href="#" target="_blank" rel="noopener"><span class="icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M12 11.200v4.800"/><circle class="dot" cx="12" cy="8" r="1.100"/></svg></span>Infos</a>
+    <button type="button" class="pbtn" id="btn-rec" hidden onclick="REC.open(_currentPanelBook)"><span class="icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3.500" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v2.800"/></svg></span>Vortragen und anhören</button>
   </div>
   <!-- Verse counter -->
   <div id="panel-verses" style="display:none">
@@ -1705,8 +1751,8 @@ body::before,body::after{display:none}
   </div>
   <div class="prog-actions">
     <button class="prog-action-btn" onclick="jumpToNextUnstarted()">&#8594; Weiter</button>
-    <button class="prog-action-btn" onclick="exportProgress()">&#8659; Exportieren</button>
-    <label class="import-lbl">&#8657; Importieren<input type="file" id="import-file" accept=".json" style="display:none" onchange="importProgress(event)"></label>
+    <button class="prog-action-btn" onclick="exportProgress()">&#8659; Alles sichern</button>
+    <button class="prog-action-btn" onclick="importProgress()">&#8657; Einspielen</button>
   </div>
   <div class="prog-actions">
     <button class="prog-action-btn prog-reset" onclick="resetProgress()">&#10005; Gesamten Fortschritt zurücksetzen</button>
@@ -3030,27 +3076,193 @@ function renameKeys(o){Object.keys(OTHER_NAME).forEach(k=>{if(o[k]!==undefined){
 const mergeSame=o=>Object.keys(SAME_BOOK).forEach(k=>{if(o[k]){if(!o[SAME_BOOK[k]])o[SAME_BOOK[k]]=o[k];delete o[k];}});
 renameKeys(progressData);mergeSame(progressData);
 
-/* ═══ BACKUP ═══ once a month, or after ten new entries, one quiet card asks for a copy outside the browser */
+/* ═══ KEEP ═══ one file for the roadmap, Fawāʾid, Miqāt, Layl and QUWWA. All of them live on the same address, so each can save and bring back everything.
+   Where the browser allows it, the same file is written again each time; elsewhere it keeps the same name. */
 const BACKUP=(()=>{
-  const MONTH=30*864e5; let o=null,el=null,tm=0;
-  const de=()=>document.documentElement.lang.slice(0,2)==="de";
-  const rd=()=>{try{const v=JSON.parse(localStorage.getItem(o.key));return v&&v.t>0?v:null;}catch(e){return null;}};
-  const wr=(t,n)=>{try{localStorage.setItem(o.key,JSON.stringify({t,n}));}catch(e){}};
-  const due=()=>{ // is there something to keep, and has it been long enough?
-    if(!o.has())return false; const now=Date.now(),c=o.count();let s=rd();
-    if(!s){s={t:now,n:0};wr(now,0);} if(s.t>now||s.n>c){s={t:Math.min(s.t,now),n:Math.min(s.n,c)};wr(s.t,s.n);}
-    return now-s.t>=MONTH||c-s.n>=10; };
-  function check(wait){ clearTimeout(tm); if(!o||el)return; tm=setTimeout(()=>{if(el||!due())return; if(document.hidden||o.busy()){check(4000);return;} show();},wait||0); }
-  function show(){
-    const g=de(); el=document.createElement("div");el.id="bk";el.setAttribute("role","region");el.setAttribute("aria-label",g?"Sicherung":"Backup");
-    el.innerHTML=`<p role="status"></p><div><button type="button" class="bk-l">${g?"Später":"Later"}</button><button type="button" class="bk-s">${g?"Sichern":"Save a copy"}</button></div>`;
-    el.querySelector(".bk-l").onclick=()=>{wr(Date.now(),o.count());hide();}; el.querySelector(".bk-s").onclick=()=>o.save();
-    document.body.appendChild(el);void el.offsetWidth;el.classList.add("on"); el.firstChild.textContent=o.text[g?"de":"en"];
+  const ST="talib_keep",FILE="Talib-al-Ilm-Backup.json",DAY=864e5,NOTES="talib-al-ilm-v3",PLAN="talib_planner_v3",GYM="quwwa_v1";
+  const KEYS=["talib_progress","talib_reviews","talib_paths","talib_specs","talib_madhab","talib_theme",PLAN,"talib_planner_lang","layl_times","layl_fmt","layl_lang",GYM,"quwwa_lang","fawaaid-lang",NOTES];
+  const W={de:{h:"Alles sichern",p:"Eine Datei für Wegweiser, Fawāʾid, Miqāt und QUWWA.",go:"Jetzt sichern",back:"Sicherung einspielen",shut:"Schließen",later:"Später",save:"Sichern",card:"Sichere alle deine Daten",never:"Noch keine Sicherung vorhanden.",last:"Zuletzt gesichert: <b>#</b>",swap:"Ersetzt die Sicherung vom #.",swapped:"Die Sicherung vom # wurde ersetzt.",auto:"Automatisch gesichert",ok:"Gesichert",not:"PDFs und Aufnahmen sind nicht dabei.",every:"Du wirst alle zwei Wochen erinnert, wenn Neues dazugekommen ist.",
+      pick:"Wähle einmal, wo die Datei liegen soll. Danach wird sie jedes Mal automatisch ersetzt.",same:"Die Datei wird automatisch ersetzt.",ios:"Wähle „In Dateien sichern“.",ios2:"Wähle „In Dateien sichern“, denselben Ordner und dann „Ersetzen“.",share:"Speichere die Datei an einem Ort, den du wiederfindest.",dl:"Die Datei liegt danach in deinen Downloads.",dl2:"Dein Browser legt eine neue Datei an. Die ältere kannst du danach löschen.",
+      n:[["Text","Texte"],["Notiz","Notizen"],["Aufgabe","Aufgaben"],["Übung","Übungen"]],empty:"Es gibt noch nichts zu sichern.",q:"Sicherung einspielen?",from:"Vom <b>#</b>",keep:"Was auf diesem Gerät schon da ist, bleibt erhalten.",take:"Einspielen",no:"Nicht jetzt",done:"Alles ist wieder da",fine:"Fertig",bad:"Diese Datei ist keine Sicherung dieser Apps.",err:"Die Datei konnte nicht gespeichert werden.",full:"Dein Browser kann gerade nichts mehr speichern. Gib etwas Speicher frei und lade die Seite neu."},
+    en:{h:"Back up everything",p:"One file for the roadmap, Fawāʾid, Miqāt and QUWWA.",go:"Back up now",back:"Restore a backup",shut:"Close",later:"Later",save:"Back up",card:"Back up all your data",never:"No backup yet.",last:"Last backup: <b>#</b>",swap:"Replaces the backup from #.",swapped:"The backup from # has been replaced.",auto:"Backed up automatically",ok:"Backed up",not:"PDFs and recordings are not included.",every:"You get a reminder every two weeks if there is something new.",
+      pick:"Choose once where the file should be. After that it is replaced automatically every time.",same:"The file is replaced automatically.",ios:"Choose “Save to Files”.",ios2:"Choose “Save to Files”, the same folder and then “Replace”.",share:"Save the file in a place where you will find it again.",dl:"You will find the file in your downloads.",dl2:"Your browser creates a new file. You can delete the older one afterwards.",
+      n:[["text","texts"],["note","notes"],["task","tasks"],["exercise","exercises"]],empty:"There is nothing to back up yet.",q:"Restore this backup?",from:"From <b>#</b>",keep:"Whatever is already on this device stays.",take:"Restore",no:"Not now",done:"Everything is back",fine:"Done",bad:"This file is not a backup of these apps.",err:"The file could not be saved.",full:"Your browser cannot save anything right now. Free up some storage and reload the page."}};
+  const lg=()=>document.documentElement.lang.slice(0,2)==="de"?"de":"en",w=(k,x)=>{const s=W[lg()][k];return x==null?s:s.replace("#",x);};
+  const get=k=>{try{return localStorage.getItem(k);}catch(e){return null;}},put=(k,v)=>{try{localStorage.setItem(k,v);return true;}catch(e){return false;}},obj=s=>{try{const v=JSON.parse(s);return v&&typeof v==="object"?v:null;}catch(e){return null;}};
+  const state=()=>obj(get(ST))||{},keep=s=>put(ST,JSON.stringify(s)),day=t=>new Date(t).toLocaleDateString(lg()==="de"?"de-DE":"en-GB",{day:"numeric",month:"long",...(new Date(t).getFullYear()!==new Date().getFullYear()?{year:"numeric"}:{})});
+  const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1,touch=matchMedia("(pointer:coarse)").matches;
+  const same="showSaveFilePicker" in window&&self===top&&isSecureContext;
+  let o={},el=null,tm=0,ready=null,busy=false;
+
+  /* reading the stores of Fawāʾid without creating them where it was never opened */
+  const openDB=(n,make)=>new Promise((ok,no)=>{let r;try{r=indexedDB.open(n,1);}catch(e){return no(e);} r.onupgradeneeded=()=>{make?make(r.result):r.transaction.abort();};r.onsuccess=()=>ok(r.result);r.onerror=e=>{if(e.preventDefault)e.preventDefault();no(r.error);};r.onblocked=()=>no(0);});
+  async function rows(n,s){try{const db=await openDB(n);return await new Promise(ok=>{const a=[];let c;try{c=db.transaction(s).objectStore(s).openCursor();}catch(e){db.close();return ok(a);}c.onsuccess=()=>{const x=c.result;if(x){a.push([x.key,x.value]);x.continue();}else{db.close();ok(a);}};c.onerror=()=>{db.close();ok(a);};});}catch(e){return [];}}
+  async function write(n,s,list){if(!list.length)return;const db=await openDB(n,d=>d.createObjectStore(s));await new Promise((ok,no)=>{const t=db.transaction(s,"readwrite"),q=t.objectStore(s);list.forEach(([k,v])=>q.put(v,k));t.oncomplete=ok;t.onerror=t.onabort=()=>no(t.error);});db.close();}
+
+  const tasks=p=>p?Object.values(p).filter(Array.isArray).reduce((n,l)=>n+l.length,0):0;
+  const count=(ls,notes)=>[Object.values(obj(ls.talib_progress)||{}).filter(v=>v==="finished").length,notes,tasks(obj(ls[PLAN])),((obj(ls[GYM])||{}).ex||[]).length];
+  const here=()=>{const ls={};KEYS.forEach(k=>{const v=get(k);if(v!=null)ls[k]=v;});return ls;};
+  /* does something differ from the last copy? ticked tasks do not count, they change every day */
+  function mark(ls){const s=[ls.talib_progress,ls.talib_reviews,ls.talib_paths,ls.talib_specs,(ls[PLAN]||"").replace(/"(done|dk|fin)":("[^"]*"|\w+),?/g,""),ls[GYM],(String(ls[NOTES]||"").match(/"updatedAt":\d+/g)||[]).join()].join("|");let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return h.toString(36)+s.length;}
+  const notesIn=ls=>(String(ls[NOTES]||"").match(/"updatedAt":\d+/g)||[]).length;
+
+  async function collect(){
+    if(o.flush)try{o.flush();}catch(e){} const ls=here(),m=mark(ls),c0=count(ls,notesIn(ls)),by=new Map((obj(ls[NOTES])||[]).filter(d=>d&&d.id).map(d=>[d.id,d])); delete ls[NOTES];
+    (await rows("fawaaid-notes","d")).forEach(([id,v])=>{const d=by.get(id);if(v&&v.s&&(!d||v.u>d.updatedAt)){const x=obj(v.s);if(x)by.set(id,x);}});
+    const pdf=new Map(await rows("fawaaid-pdfs","m")),notes=[...by.values()].map(d=>{const p=d.pdf&&pdf.get(d.pdf.id);return p?{...d,pdf:{id:p.id,name:p.name,...(p.off?{off:p.off}:{})}}:d;}),covers={}; (await rows("fawaaid-covers","c")).forEach(([k,v])=>{if(by.has(k)&&typeof v==="string")covers[k]=v;});
+    const n=count(ls,notes.length); return{n,m,c:c0.reduce((a,b)=>a+b),text:JSON.stringify({app:"talib-al-ilm",v:1,date:new Date().toISOString(),ls,notes,covers},null,1)};
   }
+  const prep=()=>{const t=Date.now();ready={t,p:collect()};return ready.p;};
+  const data=()=>ready&&Date.now()-ready.t<20000?ready.p:prep();
+
+  /* the chosen file is remembered, so that it can be written again */
+  const handle=async()=>{if(!same)return null;const r=(await rows("talib-keep","h")).find(x=>x[0]==="f");return r?r[1]:null;};
+  async function fill(h,text){const f=await h.createWritable();await f.write(text);await f.close();}
+  function saved(d){const s=state(),old=s.t;keep({t:Date.now(),m:d.m,n:d.c});return old;}
+  async function save(quiet){
+    if(busy)return null; busy=true;
+    try{ const d=await data(); ready=null; if(!d.c){if(!quiet)say(w("empty"));return null;}
+      if(same){ let h=await handle(),how=false;
+        if(h)try{ if((await h.queryPermission({mode:"readwrite"}))==="granted"||!quiet&&(await h.requestPermission({mode:"readwrite"}))==="granted"){await fill(h,d.text);how=true;}else if(quiet)return null; }catch(e){if(quiet)return null;}
+        if(!how){ h=await window.showSaveFilePicker({suggestedName:FILE,id:"talib",types:[{accept:{"application/json":[".json"]}}]}); await fill(h,d.text); write("talib-keep","h",[["f",h]]).catch(()=>{}); const old=saved(d); return{old:0,was:old}; }
+        return{old:saved(d)}; }
+      const type="application/json";
+      if(touch&&navigator.canShare){const f=new File([d.text],FILE,{type});if(navigator.canShare({files:[f]})){await navigator.share({files:[f],title:FILE});saved(d);return{old:0};}}
+      const url=URL.createObjectURL(new Blob([d.text],{type})),a=document.createElement("a");a.href=url;a.download=FILE;a.rel="noopener";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);saved(d);return{old:0};
+    }catch(e){ if(!(e&&e.name==="AbortError")&&!quiet)say(w("err")); return null; } finally{busy=false;}
+  }
+
+  /* ── the reminder ── */
+  const fresh=()=>{const ls=here(),s=state(),c=count(ls,notesIn(ls)).reduce((a,b)=>a+b),m=mark(ls);return{s,c,on:c>0&&m!==s.m};};
+  function due(){ const{s,c,on}=fresh(),now=Date.now(); if(c>0&&!s.f&&!s.t){s.f=now;keep(s);} if(!on||s.z>now)return false; return s.t?now-s.t>=14*DAY||c-(s.n||0)>=10:now-s.f>=3*DAY||c>=10; }
+  function check(wait){ clearTimeout(tm); if(el)return; tm=setTimeout(async()=>{
+      if(el)return; if(document.hidden||o.busy&&o.busy()||kp){check(4000);return;}
+      const f=fresh(); if(same&&f.on&&f.s.t&&Date.now()-f.s.t>=DAY){ const h=await handle(); let p="";try{p=h?await h.queryPermission({mode:"readwrite"}):"";}catch(e){} if(p==="granted"){const r=await save(true);if(r){card(w("auto")+" ✓",r.old?w("swapped",day(r.old)):"",true);return;}} }   // nothing to ask: the file is simply replaced
+      if(due())remind(); },wait||0); }
+  function card(t,s,ok){ if(el)el.remove(); el=document.createElement("div");el.id="bk";el.setAttribute("role","region");el.setAttribute("aria-label",w("h"));el.innerHTML='<p role="status"></p>'+(ok?"":`<div><button type="button" class="bk-l">${w("later")}</button><button type="button" class="bk-s">${w("save")}</button></div>`);
+    if(ok)el.classList.add("ok"); document.body.appendChild(el);void el.offsetWidth;el.classList.add("on");words(t,s); if(ok)setTimeout(hide,5200); }
+  const words=(t,s)=>{const p=el.firstChild;p.textContent=t;if(s){const m=document.createElement("small");m.textContent=s;p.appendChild(m);}};
+  async function remind(){
+    prep(); const s=state(),h=await handle(); if(el)return; card(w("card"),hint(s,!!h));
+    el.querySelector(".bk-l").onclick=()=>{const s=state();s.z=Date.now()+3*DAY;keep(s);hide();};
+    el.querySelector(".bk-s").onclick=async()=>{const r=await save();if(!r||!el)return;el.classList.add("ok");words(w("ok")+" ✓",r.old?w("swapped",day(r.old)):"");setTimeout(hide,r.old?4200:1800);};
+  }
+  const hint=(s,h)=>same?(h&&s.t?w("swap",day(s.t)):w("p")):ios?w(s.t?"ios2":"ios"):touch&&navigator.canShare?w("p"):s.t?w("dl2"):w("p");
   function hide(){const e=el;if(!e)return;el=null;e.classList.remove("on");e.inert=true;setTimeout(()=>e.remove(),420);}
-  return{ start(x){o=x;check(5000);}, check,
-    // a copy exists now: the count starts again
-    done(){ if(!o)return;wr(Date.now(),o.count());clearTimeout(tm); if(el){el.classList.add("ok");el.firstChild.textContent=de()?"Gesichert ✓":"Saved ✓";setTimeout(hide,1500);} } };
+
+  /* ── the window ── */
+  let kp=null,was=null;
+  function win(html){ if(!kp){was=document.activeElement;kp=document.createElement("div");kp.id="kp";kp.setAttribute("role","dialog");kp.setAttribute("aria-modal","true");kp.setAttribute("aria-labelledby","kp-h");kp.onclick=e=>{if(e.target===kp)shut();};document.body.appendChild(kp);void kp.offsetWidth;} kp.innerHTML='<div class="kp-c">'+html+'</div>';kp.classList.add("on");const b=kp.querySelector(".kp-go")||kp.querySelector("button");if(b)b.focus({preventScroll:true});if(o.layer)o.layer(); }
+  function shut(){const e=kp;if(!e)return;kp=null;e.classList.remove("on");e.inert=true;setTimeout(()=>e.remove(),260);if(was&&was.focus)was.focus({preventScroll:true});was=null;if(o.layer)o.layer();}
+  const on=(q,f)=>{kp.querySelector(q).onclick=f;},nums=n=>'<div class="kp-n">'+n.map((x,i)=>x?`<div><b>${x}</b>${W[lg()].n[i][x===1?0:1]}</div>`:"").join("")+'</div>';
+  const OK='<svg class="kp-ok" viewBox="-30 -30 60 60" aria-hidden="true"><path class="kp1" d="M-17-17H17V17H-17z"/><path class="kp2" d="M-17-17H17V17H-17z"/><path class="kp3" pathLength="1" d="M-8 .5-2 6.500 9-6"/></svg>';
+  function say(t,ok){win((ok?OK:"")+`<h2 id="kp-h">${ok?t:w("h")}</h2>${ok?"":`<p>${t}</p>`}${ok&&ok!==true?`<p>${ok}</p>`:""}<button type="button" class="kp-go" style="margin-top:22px">${w("fine")}</button>`);on(".kp-go",shut);}
+  async function open(){
+    if(el)hide(); clearTimeout(tm); const p=prep(),s=state(),h=await handle(),d=await p,any=d.c>0;
+    const tip=same?w(h&&s.t?"same":"pick"):ios?w(s.t?"ios2":"ios"):touch&&navigator.canShare?w("share"):w(s.t?"dl2":"dl");
+    win(`<h2 id="kp-h">${w("h")}</h2><p>${w("p")}</p>${any?nums(d.n):""}<p>${any?s.t?w("last",day(s.t)):w("never"):w("empty")}</p>${any?`<p class="kp-h">${tip}</p><button type="button" class="kp-go">${w("go")}</button>`:'<p style="height:16px"></p>'}<button type="button" class="kp-b">${w("back")}</button><button type="button" class="kp-x">${w("shut")}</button><p class="kp-m">${w("not")} ${any?w("every"):""}</p>`);
+    if(any)on(".kp-go",async()=>{const r=await save();if(r&&kp)say(w("ok"),r.old?w("swapped",day(r.old)):true);}); on(".kp-b",pick); on(".kp-x",shut);
+  }
+
+  /* ── bringing a copy back: also the older files of a single app are understood ── */
+  const full={on:false},ROOM=19e5;
+  const PER=["maghribIsha","afterIsha","beforeFajr","fajrDhuhr","dhuhrAsr","asrMaghrib"];
+  function understand(x){
+    if(!x||typeof x!=="object")return null; const r={date:x.date,ls:{},notes:[],covers:{}},str=v=>JSON.stringify(v);
+    if(x.app==="talib-al-ilm"&&x.ls&&typeof x.ls==="object"){KEYS.forEach(k=>{if(k!==NOTES&&typeof x.ls[k]==="string")r.ls[k]=x.ls[k];});r.notes=Array.isArray(x.notes)?x.notes:[];r.covers=x.covers&&typeof x.covers==="object"?x.covers:{};return r;}
+    if(Array.isArray(x)){r.notes=x.filter(d=>d&&d.id&&Array.isArray(d.blocks));r.notes.forEach(d=>{if(typeof d.cover==="string")r.covers[d.id]=d.cover;delete d.cover;});return r.notes.length?r:null;}
+    const t=x.tasks&&typeof x.tasks==="object"?x.tasks:x; if(PER.some(k=>Array.isArray(t[k]))){r.ls[PLAN]=str(t);return r;}
+    if(Array.isArray(x.ex)){r.ls[GYM]=str(x);return r;}
+    const p=x.progress&&typeof x.progress==="object"?x.progress:x; if(Object.values(p).some(v=>v==="started"||v==="finished")){r.ls.talib_progress=str(p);["reviews","paths","specs"].forEach(k=>{if(x[k]&&typeof x[k]==="object")r.ls["talib_"+k]=str(x[k]);});if(typeof x.madhab==="string")r.ls.talib_madhab=x.madhab;return r;}
+    return null;
+  }
+  function clean(s){ if(typeof s!=="string")return ""; if(!/[<&]/.test(s))return s; const t=document.createElement("template");t.innerHTML=s;
+    (function go(n){[...n.childNodes].forEach(c=>{if(c.nodeType===3)return;if(c.nodeType!==1||/^(SCRIPT|STYLE|IFRAME|OBJECT|TEMPLATE|SVG|MATH|LINK|META)$/i.test(c.nodeName)){c.remove();return;}go(c);const p=c.nodeName==="SPAN"&&c.classList.contains("pg-ref")&&/^\d{1,5}$/.test(c.dataset.p||"")?c.dataset.p:null;
+      if(/^(BR|DIV|P|B|I|U|EM|STRONG|SPAN)$/.test(c.nodeName)){[...c.attributes].forEach(a=>c.removeAttribute(a.name));if(p){c.textContent=c.textContent;c.className="pg-ref";c.setAttribute("contenteditable","false");c.dataset.p=p;}}else c.replaceWith(...c.childNodes);});})(t.content); return t.innerHTML; }
+  async function restore(r){
+    const L=r.ls,mine=k=>obj(get(k)),theirs=k=>obj(L[k]),only=k=>{if(L[k]!=null&&get(k)==null)put(k,L[k]);};
+    if(L.talib_progress){ const a=mine("talib_progress")||{},b=theirs("talib_progress")||{},rank={started:1,finished:2},empty=!Object.keys(a).length; Object.keys(b).forEach(k=>{if(rank[b[k]]>(rank[a[k]]||0))a[k]=b[k];}); put("talib_progress",JSON.stringify(a));
+      const c=mine("talib_reviews")||{},d=theirs("talib_reviews")||{}; Object.keys(d).forEach(k=>{const v=d[k];if(v&&typeof v.due==="string"&&typeof v.stage==="number"&&(!c[k]||(c[k].last||"")<(v.last||"")))c[k]=v;}); put("talib_reviews",JSON.stringify(c));
+      if(empty)["talib_paths","talib_madhab"].forEach(k=>{if(L[k]!=null)put(k,L[k]);}); const s=new Set([...(mine("talib_specs")||[]),...(theirs("talib_specs")||[])].filter(x=>typeof x==="string")); put("talib_specs",JSON.stringify([...s])); put("talib_welcomed","1");put("talib_tutorial_done","1"); }
+    ["talib_paths","talib_madhab","talib_theme","talib_planner_lang","layl_times","layl_fmt","layl_lang","quwwa_lang","fawaaid-lang"].forEach(only);
+    if(L[PLAN]){const a=mine(PLAN)||{},b=theirs(PLAN)||{}; PER.forEach(p=>{const l=Array.isArray(a[p])?a[p]:[],have=new Set(l.flatMap(t=>[t.id,t.t]));a[p]=l.concat((Array.isArray(b[p])?b[p]:[]).filter(t=>t&&typeof t.t==="string"&&!have.has(t.id)&&!have.has(t.t)));}); put(PLAN,JSON.stringify(a));}
+    if(L[GYM]){const a=mine(GYM),b=theirs(GYM); if(b&&Array.isArray(b.ex)){ if(!a||!Array.isArray(a.ex)||!a.ex.length)put(GYM,L[GYM]); else{ a.logs=a.logs||{}; b.ex.forEach(e=>{if(e&&e.id!=null&&!a.ex.some(x=>x.id===e.id))a.ex.push(e);}); Object.keys(b.logs||{}).forEach(id=>{const q=Array.isArray(a.logs[id])?a.logs[id]:[],k=l=>l.t+"/"+l.v,h=new Set(q.map(k));a.logs[id]=q.concat((Array.isArray(b.logs[id])?b.logs[id]:[]).filter(l=>l&&!h.has(k(l)))).sort((x,y)=>String(x.t).localeCompare(String(y.t)));}); put(GYM,JSON.stringify(a)); } }}
+    if(r.notes.length){ const a=mine(NOTES),l=Array.isArray(a)?a:[],at=new Map(l.map((d,i)=>[d.id,i])),take=[],big=new Map(await rows("fawaaid-notes","d"));
+      r.notes.forEach(d=>{ if(!d||typeof d.id!=="string"||!Array.isArray(d.blocks))return; const i=at.get(d.id),v=big.get(d.id); if(i!=null&&l[i].updatedAt>=d.updatedAt||v&&v.s&&v.u>=d.updatedAt)return; d.blocks=d.blocks.filter(b=>b&&typeof b==="object");d.blocks.forEach(b=>{b.html=clean(b.html);}); if(!(d.updatedAt>0))d.updatedAt=Date.now(); take.push(d); if(i!=null)l[i]=d;else l.push(d); });
+      if(take.length){ const t=new Set(take),row=d=>[d.id,{u:d.updatedAt,s:JSON.stringify(d)}],all=JSON.stringify(l);
+        if(all.length<ROOM){ const ok=put(NOTES,all); await write("fawaaid-notes","d",take.map(row)).catch(e=>{if(!ok)throw e;}); }
+        else try{ await write("fawaaid-notes","d",l.filter(d=>{const v=big.get(d.id);return t.has(d)||!v||v.s&&v.u<d.updatedAt;}).map(row)); let n=2; const few=l.slice().sort((x,y)=>y.updatedAt-x.updatedAt).filter(d=>{const k=JSON.stringify(d).length+1;return n+k<ROOM&&(n+=k);}); put(NOTES+"-more","1");put(NOTES,JSON.stringify(few)); }catch(e){ if(!put(NOTES,all))throw e; } }   // as in Fawāʾid: the quick store takes only a part
+      const c=new Set((await rows("fawaaid-covers","c")).map(x=>x[0])); await write("fawaaid-covers","c",Object.entries(r.covers).filter(([k,v])=>!c.has(k)&&typeof v==="string"&&/^data:image\/(png|jpe?g|webp);base64,[A-Za-z0-9+/=]+$/.test(v))).catch(()=>{}); put("talib-welcomed","1"); }
+    const ls=here(),s=state(); keep({...s,t:s.t||Date.parse(r.date)||Date.now(),m:mark(ls),n:count(ls,notesIn(ls)).reduce((x,y)=>x+y),f:s.f||Date.now()});
+  }
+  function pick(){const i=document.createElement("input");i.type="file";i.accept=".json,application/json";i.style.display="none";document.body.appendChild(i);i.onchange=()=>{const f=i.files[0];i.remove();if(f)read(f);};i.click();setTimeout(()=>i.remove(),6e5);}
+  async function read(f){
+    let r=null;try{r=understand(JSON.parse(await f.text()));}catch(e){} if(!r){say(w("bad"));return;}
+    const n=count(r.ls,r.notes.length),t=Date.parse(r.date); win(`<h2 id="kp-h">${w("q")}</h2>${t?`<p>${w("from",day(t))}</p>`:""}${nums(n)}<p>${w("keep")}</p><button type="button" class="kp-go" style="margin-top:20px">${w("take")}</button><button type="button" class="kp-x">${w("no")}</button>`);
+    on(".kp-x",shut); on(".kp-go",async e=>{e.currentTarget.disabled=true;if(o.flush)try{o.flush();}catch(_){} try{await restore(r);}catch(_){say(w("err"));return;} try{sessionStorage.setItem("talib_back","1");}catch(_){} try{history.replaceState(null,"",location.pathname+location.search);}catch(_){} location.reload();});
+  }
+  return{ start(x){o=x||{};check(5000);let b=0;try{b=sessionStorage.getItem("talib_back");sessionStorage.removeItem("talib_back");}catch(e){} if(b)setTimeout(()=>say(w("done"),true),o.late||500);}, check,open,pick,read,save,shut,full(){if(!full.on){full.on=true;setTimeout(()=>say(w("full")),400);}},isOpen:()=>!!kp,words:w,
+    _:{collect,restore,understand,mark,here,state,due} };
+})();
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&BACKUP.isOpen()){e.preventDefault();e.stopPropagation();BACKUP.shut();}},true);
+/* ═══ RECITE ═══ record yourself reciting from memory and listen to it. The three newest recordings of a text stay on this device only */
+const REC=(()=>{
+  const W={de:{go:"Vortragen",h:"Trage auswendig vor und hör dich danach an.",start:"Aufnahme starten",stop:"Fertig",on:"Aufnahme läuft",again:"Neu aufnehmen",foot:"Nur auf diesem Gerät. Die drei neuesten bleiben.",today:"Heute",yest:"Gestern",del:"Aufnahme löschen",play:"Anhören",pause:"Anhalten",x:"Schließen",seek:"Stelle wählen",no:"Erlaube das Mikrofon in den Einstellungen deines Browsers für diese Seite.",none:"Kein Mikrofon gefunden.",old:"Dieser Browser kann nicht aufnehmen.",full:"Die Aufnahme konnte nicht gespeichert werden. Auf dem Gerät ist zu wenig Platz.",undo:"Gelöscht",back:"Rückgängig"},
+    en:{go:"Recite",h:"Recite from memory, then listen to yourself.",start:"Start recording",stop:"Done",on:"Recording",again:"Record again",foot:"On this device only. The three newest stay.",today:"Today",yest:"Yesterday",del:"Delete recording",play:"Listen",pause:"Pause",x:"Close",seek:"Choose the position",no:"Allow the microphone for this page in your browser settings.",none:"No microphone found.",old:"This browser cannot record.",full:"The recording could not be saved. There is not enough space on the device.",undo:"Deleted",back:"Undo"}};
+  const t=k=>W[document.documentElement.lang.slice(0,2)==="de"?"de":"en"][k],can=()=>!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder);
+  const MIC='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3.500" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v2.800"/></svg>';
+  let box=null,name="",rec=null,list=[],seq=0,au=null,lock=null;
+  /* ── store ── */
+  let _db=null; const db=()=>_db||(_db=new Promise((ok,no)=>{const r=indexedDB.open("talib-rec",1);r.onupgradeneeded=()=>r.result.createObjectStore("r");r.onsuccess=()=>ok(r.result);r.onerror=()=>{_db=null;no(r.error);};}));
+  const range=n=>IDBKeyRange.bound(n+"|",n+"|\uffff"),tx=(m,f)=>db().then(d=>new Promise((ok,no)=>{const x=d.transaction("r",m),q=f(x.objectStore("r"));x.oncomplete=()=>ok(q&&q.result);x.onerror=x.onabort=()=>no(x.error);}));
+  const all=n=>tx("readonly",s=>s.getAll(range(n))).then(l=>l.sort((a,b)=>b.t-a.t)).catch(()=>[]),key=r=>r.n+"|"+r.t,drop=r=>tx("readwrite",s=>{s.delete(key(r));}).catch(()=>{});
+  async function keep(r){ const b=r.b; try{await tx("readwrite",s=>{s.put(r,key(r));}); const g=(await all(r.n))[0]; if(!g||!g.b||(g.b.size||g.b.byteLength)!==b.size)throw 0;}catch(e){if(e&&e.name==="QuotaExceededError")throw e; await tx("readwrite",s=>{s.put({...r,b:null,a:null},key(r));}); const a=await b.arrayBuffer();await tx("readwrite",s=>{s.put({...r,b:a},key(r));});} (await all(r.n)).slice(3).forEach(drop); }
+  const clock=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0");};
+  const when=d=>{const a=new Date(d),b=new Date(),n=Math.round((new Date(b.getFullYear(),b.getMonth(),b.getDate())-new Date(a.getFullYear(),a.getMonth(),a.getDate()))/864e5);return n<1?t("today"):n===1?t("yest"):a.toLocaleDateString(document.documentElement.lang==="de"?"de-DE":"en-GB",{day:"numeric",month:"long"});};
+  /* ── window ── */
+  const q=s=>box.querySelector(s);
+  function make(){ box=document.createElement("div");box.id="rec-modal";box.setAttribute("role","dialog");box.setAttribute("aria-modal","true");box.setAttribute("aria-labelledby","rec-h");
+    box.innerHTML='<div class="mv-card rec-c"><button class="rv-close rec-x">&#x2715;</button><h3 id="rec-h" aria-level="2"></h3><p class="rec-p" role="status"></p><div class="rec-m"><i class="rec-l"></i><i class="rec-l two"></i><svg viewBox="-60 -60 120 120" aria-hidden="true"><path d="M-37-37H37V37H-37z"/><path d="M-37-37H37V37H-37z" transform="rotate(45)"/></svg><button type="button" class="rec-b">'+MIC+'</button></div><div class="rec-t" aria-hidden="true"></div><canvas class="rec-w" aria-hidden="true"></canvas><div class="rec-a"></div><div class="rec-f"></div></div>';
+    document.body.appendChild(box); box.addEventListener("click",e=>{if(e.target===box&&!rec)close();}); q(".rec-x").onclick=close; q(".rec-b").onclick=()=>rec?stop():start(); }
+  async function open(n){ if(!box)make(); name=n; au&&quiet(); q("#rec-h").textContent=typeof nameParts==="function"?nameParts(n).title:n; q(".rec-x").setAttribute("aria-label",t("x")); q(".rec-f").textContent=t("foot"); say(); box.classList.add("show"); state("idle"); list=await all(n); draw(); q(".rec-b").focus({preventScroll:true}); }
+  function close(){ if(!box||!box.classList.contains("show"))return; if(rec)stop(true); quiet(); box.classList.remove("show"); }
+  const say=(m,bad)=>{const p=q(".rec-p");p.textContent=m||t("h");p.classList.toggle("bad",!!bad);};
+  function state(s){ box.dataset.s=s; const b=q(".rec-b");b.setAttribute("aria-label",s==="on"?t("stop"):list.length?t("again"):t("start"));b.disabled=s==="wait"; q(".rec-t").textContent=s==="on"?"0:00":""; }
+  /* ── recording ── */
+  async function start(){
+    if(!can()){say(t("old"),true);return;} quiet(); const no=++seq; state("wait"); let st;
+    try{st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:true}});}catch(e){state("idle");say(t(e&&(e.name==="NotFoundError"||e.name==="OverconstrainedError")?"none":"no"),true);return;}   // noise filters would swallow long drawn vowels
+    if(no!==seq||!box.classList.contains("show")){st.getTracks().forEach(x=>x.stop());state("idle");return;}
+    const type=["audio/mp4","audio/webm;codecs=opus","audio/webm","audio/ogg;codecs=opus"].find(m=>MediaRecorder.isTypeSupported(m)&&(m!=="audio/mp4"||/^((?!chrome|android).)*safari/i.test(navigator.userAgent)))||"";
+    let m;try{m=new MediaRecorder(st,{...(type?{mimeType:type}:{}),audioBitsPerSecond:64000});}catch(e){try{m=new MediaRecorder(st);}catch(x){st.getTracks().forEach(y=>y.stop());state("idle");say(t("old"),true);return;}}
+    const r=rec={m,st,n:name,c:[],lv:[],t0:performance.now(),at:Date.now()}; say(t("on")); state("on");
+    m.ondataavailable=e=>{if(e.data&&e.data.size)r.c.push(e.data);}; m.onstop=()=>finish(r); m.onerror=()=>stop(); st.getTracks()[0].onended=()=>{if(rec===r)stop();}; m.start(1000);
+    try{const A=window.AudioContext||window.webkitAudioContext;r.ac=new A();r.an=r.ac.createAnalyser();r.an.fftSize=1024;r.ac.createMediaStreamSource(st).connect(r.an);r.buf=new Uint8Array(1024);if(r.ac.state==="suspended")r.ac.resume();}catch(e){r.an=null;}
+    try{lock=await navigator.wakeLock.request("screen");}catch(e){lock=null;} let sm=0,last=0,pk=0;
+    (function f(now){ if(rec!==r)return; let v=0; if(r.an){r.an.getByteTimeDomainData(r.buf);let s=0;for(const x of r.buf){const y=(x-128)/128;s+=y*y;}v=Math.min(1,Math.sqrt(s/r.buf.length)*4.2);} sm=Math.max(v,sm*.9);pk=Math.max(pk,v); box.style.setProperty("--v",sm.toFixed(3)); if(now-last>90){last=now;r.lv.push(pk);pk=0;wave(r.lv.slice(-64),1,true);const s=clock((now-r.t0)/1000);if(q(".rec-t").textContent!==s)q(".rec-t").textContent=s;} requestAnimationFrame(f); })(performance.now());
+  }
+  function stop(){ const r=rec;if(!r)return; rec=null;r.d=(performance.now()-r.t0)/1000; if(lock){lock.release().catch(()=>{});lock=null;} try{if(r.m.state!=="inactive")r.m.stop();else finish(r);}catch(e){finish(r);} setTimeout(()=>r.st.getTracks().forEach(x=>x.stop()),60); if(r.ac)setTimeout(()=>r.ac.close().catch(()=>{}),80); box.style.setProperty("--v",0); state("wait"); }
+  async function finish(r){ if(r.end)return;r.end=true; if(rec===r){rec=null;r.d=(performance.now()-r.t0)/1000;r.st.getTracks().forEach(x=>x.stop());} const b=new Blob(r.c,{type:(r.m.mimeType||r.c[0]&&r.c[0].type||"audio/mp4").split(";")[0]}); let bad="";
+    if(b.size>200&&r.d>.8)try{await keep({n:r.n,t:r.at,d:r.d,p:shape(r.lv,56),b,m:b.type});}catch(e){bad=t("full");}
+    if(r.n!==name)return; list=await all(name); state("idle"); say(bad,!!bad); draw(true); if(typeof REC.changed==="function")REC.changed(r.n); }
+  /* the outline of the voice in a few bars */
+  function shape(l,n){ if(!l.length)return Array(n).fill(.06); const o=[];for(let i=0;i<n;i++){const a=Math.floor(i*l.length/n),b=Math.max(a+1,Math.floor((i+1)*l.length/n));o.push(Math.max(...l.slice(a,b)));} const m=Math.max(.08,...o);return o.map(v=>+Math.max(.06,v/m).toFixed(2)); }
+  function wave(l){ const c=q(".rec-w"),d=Math.min(3,devicePixelRatio||1),w=c.clientWidth,h=c.clientHeight;if(!w)return; if(c.width!==Math.round(w*d)||c.height!==Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d);} const g=c.getContext("2d");g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);g.fillStyle=getComputedStyle(box).getPropertyValue("--gold2"); const n=64,s=w/n;l.forEach((v,i)=>{const k=Math.max(2.5,v*h),x=w-(l.length-i)*s;g.globalAlpha=.25+.75*(1-(l.length-i)/n);g.beginPath();if(g.roundRect)g.roundRect(x,(h-k)/2,s*.56,k,2);else g.rect(x,(h-k)/2,s*.56,k);g.fill();}); }
+  /* ── listening ── */
+  function draw(fresh){ const a=q(".rec-a");a.replaceChildren(); list.forEach((r,i)=>{ const e=document.createElement("div");e.className="rec-i"+(i?"":" new");e.innerHTML='<button type="button" class="rec-pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="rp1" d="M8.500 5.500v13l10.500-6.500z"/><path class="rp2" d="M7 5.500h3.500v13H7zM13.500 5.500H17v13h-3.500z"/></svg></button><div class="rec-g"><div class="rec-s"><b></b><span></span></div><div class="rec-o" role="slider" tabindex="0" aria-valuemin="0"></div></div><button type="button" class="rec-d">&#x2715;</button>';
+      const o=e.querySelector(".rec-o");o.innerHTML=(r.p||[]).map(v=>'<i style="--h:'+v+'"></i>').join("");o.setAttribute("aria-label",t("seek"));o.setAttribute("aria-valuemax",Math.round(r.d)); e.querySelector("b").textContent=when(r.t);e.querySelector("span").textContent=clock(r.d); const p=e.querySelector(".rec-pl");p.setAttribute("aria-label",t("play")+", "+when(r.t)); p.onclick=()=>play(r,e); const d=e.querySelector(".rec-d");d.setAttribute("aria-label",t("del"));d.onclick=()=>gone(r,e);
+      const to=x=>{const b=o.getBoundingClientRect();seek(r,e,Math.max(0,Math.min(1,(x-b.left)/b.width)));}; o.onpointerdown=v=>{o.setPointerCapture(v.pointerId);to(v.clientX);o.onpointermove=m=>to(m.clientX);};o.onpointerup=o.onpointercancel=()=>{o.onpointermove=null;}; o.onkeydown=v=>{const s={ArrowRight:5,ArrowLeft:-5}[v.key];if(s){v.preventDefault();seek(r,e,Math.max(0,Math.min(1,((au&&au.r===r?au.currentTime:0)+s)/r.d)));}};
+      a.append(e); if(fresh&&!i&&!matchMedia("(prefers-reduced-motion:reduce)").matches)e.animate([{opacity:0,transform:"translateY(16px) scale(.97)"},{opacity:1,transform:"none"}],{duration:480,easing:"cubic-bezier(.2,.9,.25,1)"}); }); const b=q(".rec-b");if(!rec)b.setAttribute("aria-label",list.length?t("again"):t("start")); }
+  function quiet(){ if(!au)return; const a=au;au=null;a.pause();cancelAnimationFrame(a.raf);URL.revokeObjectURL(a.src);if(a.e)paint(a.e,0,a.r,false); }
+  function paint(e,f,r,on){ e.classList.toggle("on",on);const l=[...e.querySelectorAll(".rec-o i")];l.forEach((x,i)=>x.classList.toggle("k",(i+.5)/l.length<=f));e.querySelector(".rec-s span").textContent=f>0?clock(f*r.d)+" / "+clock(r.d):clock(r.d);e.querySelector(".rec-o").setAttribute("aria-valuenow",Math.round(f*r.d));const p=e.querySelector(".rec-pl");p.setAttribute("aria-label",(on?t("pause"):t("play"))+", "+when(r.t)); }
+  function load(r,e){ if(au&&au.r===r)return au; quiet(); const a=new Audio(URL.createObjectURL(r.b instanceof Blob?r.b:new Blob([r.b],{type:r.m})));au=a;a.r=r;a.e=e;a.preload="auto"; a.onended=()=>{if(au===a){a.currentTime=0;cancelAnimationFrame(a.raf);paint(e,0,r,false);}}; a.onerror=()=>{if(au===a)quiet();}; return a; }
+  const tick=a=>{cancelAnimationFrame(a.raf);(function f(){if(au!==a)return;paint(a.e,Math.min(1,a.currentTime/a.r.d),a.r,!a.paused);if(!a.paused)a.raf=requestAnimationFrame(f);})();};
+  function play(r,e){ if(rec)return; const a=load(r,e); if(a.paused){a.play().then(()=>tick(a)).catch(()=>{});}else{a.pause();tick(a);} }
+  function seek(r,e,f){ if(rec)return; const a=load(r,e),go=()=>{try{a.currentTime=f*r.d;}catch(x){} tick(a);}; if(a.readyState>0)go();else a.addEventListener("loadedmetadata",go,{once:true}); paint(e,f,r,!a.paused); }
+  function gone(r,e){ quiet(); drop(r); const u=document.createElement("div");u.className="rec-u";u.innerHTML="<span></span><button type=\"button\"></button>";u.firstChild.textContent=t("undo");u.lastChild.textContent=t("back"); list=list.filter(x=>x!==r);e.replaceWith(u); const k=setTimeout(()=>{u.remove();if(typeof REC.changed==="function")REC.changed(name);},5000); u.lastChild.onclick=async()=>{clearTimeout(k);await keep({...r,b:r.b instanceof Blob?r.b:new Blob([r.b],{type:r.m})}).catch(()=>{});list=await all(name);draw();}; }
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&box&&box.classList.contains("show")){e.preventDefault();e.stopImmediatePropagation();close();}},true);
+  document.addEventListener("visibilitychange",()=>{if(document.hidden&&au&&!au.paused)au.pause();});
+  return{open,close,can,MIC,word:()=>t("go"),isOpen:()=>!!box&&box.classList.contains("show"),make(){if(!box)make();return box;},all};
 })();
 
 /* ── Progress helpers ──────────────────────────────── */
@@ -3059,7 +3271,7 @@ function saveProgress(){
   if(Object.keys(progressData).length)keepStorage();
   BACKUP.check(1600);
   _stats.clear();
-  try{localStorage.setItem('talib_progress',JSON.stringify(progressData));}catch(e){/* private mode / quota */}
+  try{localStorage.setItem('talib_progress',JSON.stringify(progressData));}catch(e){BACKUP.full();}
   // #1 saved indicator pulse
   const ind=document.getElementById('saved-indicator');
   if(ind){
@@ -3118,7 +3330,7 @@ renameKeys(reviewData);mergeSame(reviewData);
   });
   if(changed){try{localStorage.setItem('talib_reviews',JSON.stringify(reviewData));}catch(e){}}
 })();
-function saveReviews(){try{localStorage.setItem('talib_reviews',JSON.stringify(reviewData));}catch(e){}}
+function saveReviews(){try{localStorage.setItem('talib_reviews',JSON.stringify(reviewData));}catch(e){BACKUP.full();}}
 
 const DAY_MS=86400000;
 const isoDay=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; // local date, not UTC
@@ -3218,7 +3430,7 @@ function openReviewSession(first,group){
 function showReviewCard(){
   const name=_reviewQueue[_reviewIdx],meta=SI.find(b=>b.name===name),p=nameParts(name),lk=(k,u,l,x)=>u&&u!=="#"?`<a href="${esc(u)}" ${x||'target="_blank" rel="noopener"'}>${ICO[k]}${l}</a>`:"",by=name.split(" — ").slice(1).join(" — "),put=(i,t)=>{document.getElementById(i).textContent=t;};
   document.getElementById("rv-undo").classList.toggle("show",_reviewLog.length>0);
-  document.getElementById("rv-links").innerHTML=meta?lk("pdf",meta.noPdf?"":meta.pdf,"PDF")+lk("play",meta.noVideo?"":meta.video,"Aufnahme")+lk("pen",noteLink(meta),"Notizen",'target="fawaaid"'):"";
+  document.getElementById("rv-links").innerHTML=meta?lk("pdf",meta.noPdf?"":meta.pdf,"PDF")+lk("play",meta.noVideo?"":meta.video,"Aufnahme")+lk("pen",noteLink(meta),"Notizen",'target="fawaaid"')+(REC.can()?'<button type="button" onclick="REC.open(_reviewQueue[_reviewIdx])">'+REC.MIC+REC.word()+"</button>":""):"";
   again(rvOf(".rv-body"),"turn",520);
   const t=document.getElementById("rv-text-name");t.innerHTML=p.title.split(" ").map(w=>"<span>"+esc(w)+"</span>").join(" ");t.classList.toggle("long",p.title.length>25);   // a word like al-Ruh stays together
   put("rv-text-by",by);put("rv-text-path",meta?meta.sn:"");put("rv-progress-text",(_reviewIdx+1)+" von "+_reviewQueue.length);
@@ -3311,7 +3523,7 @@ function refreshPanelProgress(name){
 function renderPanelReview(name){
   const el=document.getElementById('panel-review');
   if(!el)return;
-  const isMem=SI.some(b=>b.name===name&&effMem(b));
+  const isMem=SI.some(b=>b.name===name&&effMem(b)); document.getElementById('btn-rec').hidden=!isMem||!REC.can();
   const r=reviewData[name];
   if(isMem && r){
     const today=todayStr();
@@ -3392,10 +3604,7 @@ async function saveFile(filename, content, mime){
   alert("Die Datei konnte in diesem Browser nicht automatisch gespeichert werden. Bitte öffne die App in Safari oder Chrome, um sie zu speichern, in shaa ALLAH.");
   return false;
 }
-async function exportProgress(){
-  const payload={version:3,paths:paths,date:new Date().toISOString(),progress:progressData,reviews:reviewData,specs:[...chosenSpecs],madhab:chosenMadhab};
-  if(await saveFile(`talib-progress-${new Date().toISOString().slice(0,10)}.json`, JSON.stringify(payload,null,2), "application/json"))BACKUP.done();
-}
+function exportProgress(){document.getElementById("progress-panel").classList.remove("open");BACKUP.open();}
 /* Save the entire app as a single self-contained HTML file (works offline). */
 async function downloadApp(){
   let html;
@@ -3410,56 +3619,12 @@ async function downloadApp(){
   }
   await saveFile("talib-al-ilm-roadmap.html", html, "text/html;charset=utf-8");
 }
-function importProgress(e){
-  const file=e.target.files[0];if(!file)return;
-  const reader=new FileReader();
-  reader.onload=ev=>{
-    try{
-      const parsed=JSON.parse(ev.target.result);
-      const raw=(parsed&&parsed.progress)?parsed.progress:parsed;
-      if(!raw||typeof raw!=="object"||Array.isArray(raw))throw new Error("bad shape");
-      // sanitize: keep only string keys with valid status values
-      const clean={};
-      Object.keys(raw).forEach(k=>{
-        const v=raw[k];
-        if(v==="started"||v==="finished")clean[k]=v;
-      });
-      renameKeys(clean);mergeSame(clean);progressData=clean;
-      // import review schedule if present
-      if(parsed&&parsed.reviews&&typeof parsed.reviews==="object"&&!Array.isArray(parsed.reviews)){
-        const cr={};
-        Object.keys(parsed.reviews).forEach(k=>{
-          const r=parsed.reviews[k];
-          if(r&&typeof r==="object"&&typeof r.due==="string"&&typeof r.stage==="number")cr[k]=r;
-        });
-        renameKeys(cr);mergeSame(cr);reviewData=cr;saveReviews();
-      }
-      // import specializations + madhab track if present
-      paths=parsed&&parsed.paths&&typeof parsed.paths==='object'&&!Array.isArray(parsed.paths)?movePaths({...parsed.paths}):{};savePaths();
-      if(parsed&&Array.isArray(parsed.specs)){
-        chosenSpecs=new Set(parsed.specs.filter(x=>typeof x==="string"));
-        try{localStorage.setItem('talib_specs',JSON.stringify([...chosenSpecs]));}catch(e){}
-        renderSpecChips();
-      }
-      if(parsed&&typeof parsed.madhab==="string"){
-        chosenMadhab=parsed.madhab;
-        try{localStorage.setItem('talib_madhab',parsed.madhab);}catch(e){}
-        updateMadhabBadge();
-      }
-      mendReviews();saveProgress();BACKUP.done();updateProgressBars();update(root);
-      if(listBuilt){listBuilt=false;buildList();}
-      setTimeout(()=>{updateLevelRings();updateReviewBadge();refreshHifzIfActive();},350);
-    }catch{alert('Ungültige Fortschrittsdatei.');}
-    e.target.value='';
-  };
-  reader.onerror=()=>{alert('Datei konnte nicht gelesen werden.');e.target.value='';};
-  reader.readAsText(file);
-}
+function importProgress(){document.getElementById("progress-panel").classList.remove("open");BACKUP.pick();}
 
 /* ── #8 Reset all progress (guarded) ── */
 function resetProgress(){
   if(!Object.keys(progressData).length&&!Object.keys(reviewData).length){return;}
-  if(!confirm("ALLEN Fortschritt zurücksetzen? Dies löscht dauerhaft jede „Begonnen“- und „Abgeschlossen“-Markierung sowie alle Wiederholungspläne. Dies kann nicht rückgängig gemacht werden.\n\nTipp: Exportiere zuerst, wenn du eine Sicherung möchtest."))return;
+  if(!confirm("ALLEN Fortschritt zurücksetzen? Dies löscht dauerhaft jede „Begonnen“- und „Abgeschlossen“-Markierung sowie alle Wiederholungspläne. Dies kann nicht rückgängig gemacht werden.\n\nTipp: Sichere zuerst alles, wenn du eine Sicherung möchtest."))return;
   progressData={};
   reviewData={};
   paths={};savePaths();
@@ -4395,7 +4560,7 @@ const TUT_STEPS=[
  {el:".prog-reset", title:"Ein Neuanfang, jederzeit",
    text:"Hier setzt du alles zurück. Das lässt sich nicht rückgängig machen.",panel:true},
  {el:null, title:"Damit nichts verloren geht",
-   html:"<p>Dein Fortschritt liegt nur in diesem Browser.</p><div class=\"tl-2\"><div class=\"tl bad\"><b>Er kann verschwinden, wenn</b><ul><li>du die Browser- oder Websitedaten löschst</li><li>du in Safari sieben Tage nicht hier warst</li><li>der Speicher deines Geräts voll ist</li></ul></div><div class=\"tl good\"><b>So bleibt er dir erhalten</b><ul><li data-install class=\"tl-app\"><button class=\"tl-go\" onclick=\"endTutorial();installApp()\">Als App installieren</button> am besten gleich</li><li>Sichere ihn ab und zu mit „Exportieren“</li><li>Hol ihn per QR-Code auf ein zweites Gerät</li></ul></div></div><p class=\"dua\">Möge Allah deine Reise segnen, dir gewähren, sie zu vollenden, und dieses Wissen zu einem Beweis für dich machen, nicht gegen dich. Āmīn.</p>",last:true}
+   html:"<p>Dein Fortschritt liegt nur in diesem Browser.</p><div class=\"tl-2\"><div class=\"tl bad\"><b>Er kann verschwinden, wenn</b><ul><li>du die Browser- oder Websitedaten löschst</li><li>du in Safari sieben Tage nicht hier warst</li><li>der Speicher deines Geräts voll ist</li></ul></div><div class=\"tl good\"><b>So bleibt er dir erhalten</b><ul><li data-install class=\"tl-app\"><button class=\"tl-go\" onclick=\"endTutorial();installApp()\">Als App installieren</button> am besten gleich</li><li>Sichere ab und zu alles in einer Datei</li><li>Hol ihn per QR-Code auf ein zweites Gerät</li></ul></div></div><p class=\"dua\">Möge Allah deine Reise segnen, dir gewähren, sie zu vollenden, und dieses Wissen zu einem Beweis für dich machen, nicht gegen dich. Āmīn.</p>",last:true}
 ];
 let _tutWasList=false;
 let _tutIdx=0;
@@ -4656,7 +4821,7 @@ function collapseToLevels(){(root.children||[]).forEach(shut);clearFocus();updat
 /* Enter and space act like a tap on everything that is no real button */
 addEventListener("keydown",e=>{const t=e.target;if((e.key==="Enter"||e.key===" ")&&t&&t.dataset&&t.dataset.k!==undefined&&!e.repeat){e.preventDefault();e.stopPropagation();t.click?t.click():t.dispatchEvent(new MouseEvent("click",{bubbles:true}));}},true);
 /* Tab stays inside the window that is open on top */
-addEventListener("keydown",e=>{if(e.key!=="Tab")return;const L=["#move-modal.show","#tutorial.show","#review-modal.show","#track-screen.show"].map(q=>document.querySelector(q)).find(Boolean);if(!L)return;
+addEventListener("keydown",e=>{if(e.key!=="Tab")return;const L=["#kp.on","#rec-modal.show","#move-modal.show","#tutorial.show","#review-modal.show","#track-screen.show"].map(q=>document.querySelector(q)).find(Boolean);if(!L)return;
   const f=[...L.querySelectorAll("a[href],button,input,[tabindex=\"0\"]")].filter(x=>!x.disabled&&x.getClientRects().length&&getComputedStyle(x).visibility!=="hidden");if(!f.length)return;const i=f.indexOf(document.activeElement);
   if(i<0||i===(e.shiftKey?0:f.length-1)){e.preventDefault();f[i<0||!e.shiftKey?0:f.length-1].focus();}},true);
 
@@ -5129,7 +5294,7 @@ function moveLink(){const l=[];moveCode(l);let n=1n;for(let i=l.length;i--;)n=n*
 function readMove(digits){let n;try{n=BigInt(digits);}catch(e){return null;}
   try{return moveCode(null,{progress:{},reviews:{},paths:{},specs:[],madhab:"",take(b){const B=BigInt(b),r=Number(n%B);n/=B;return r;}});}catch(e){return null;}}
 // the address is read once at the start: the first view already clears it
-const START=location.hash; try{if(!window.name)window.name="talib";}catch(e){} // so Fawāʾid finds this tab again
+const START=location.hash; try{localStorage.setItem("talib_lang","de");}catch(e){} try{if(!window.name)window.name="talib";}catch(e){} // so Fawāʾid finds this tab again
  let _moveIn=null,_moveUrl="",_waiting=/#m=\d{20}/.test(START)||START==="#install";
 const digitsOf=s=>(String(s).match(/#m=(\d{20,})/)||[])[1];
 function showMove(html){const m=document.getElementById("mv-body");m.innerHTML=html;const h=m.querySelector("h3");if(h){h.id="mv-h";h.setAttribute("aria-level","2");}document.getElementById("move-modal").classList.add("show");}
@@ -5151,7 +5316,7 @@ function takeMove(){
   Object.keys(o.reviews).forEach(n=>{const r=reviewData[n];if(!r||(r.last||"")<o.reviews[n].last)reviewData[n]=o.reviews[n];});
   Object.keys(o.paths).forEach(id=>{if(fresh||chosenOf(id)<0)paths[id]=o.paths[id];}); o.specs.forEach(k=>chosenSpecs.add(k)); if(o.madhab&&(fresh||!chosenMadhab))chosenMadhab=o.madhab;
   try{localStorage.setItem("talib_specs",JSON.stringify([...chosenSpecs]));if(chosenMadhab)localStorage.setItem("talib_madhab",chosenMadhab);localStorage.setItem("talib_tutorial_done","1");}catch(e){} markWelcomed();
-  savePaths();saveReviews();mendReviews();saveProgress();BACKUP.done();renderSpecChips();updateMadhabBadge();updateSpecBtn();syncSpecMenu();updateProgressBars();updateLevelRings();update(root);if(listBuilt){listBuilt=false;buildList();}updateReviewBadge();
+  savePaths();saveReviews();mendReviews();saveProgress();renderSpecChips();updateMadhabBadge();updateSpecBtn();syncSpecMenu();updateProgressBars();updateLevelRings();update(root);if(listBuilt){listBuilt=false;buildList();}updateReviewBadge();
   showMove(`<svg class="mv-ok" viewBox="-30 -30 60 60" aria-hidden="true"><path d="M-17-17H17V17H-17z"/><path d="M-17-17H17V17H-17z" transform="rotate(45)"/><path class="k" pathLength="1" d="M-8 .5-2 6.500 9-6"/></svg><h3>Alles ist da</h3><div class="mv-row"><button class="mv-main" onclick="closeMove()">Fertig</button></div>`);
 }
 function moveFromHash(h){const d=digitsOf(h||location.hash);if(!d)return false;try{history.replaceState(null,"",location.pathname+location.search);}catch(e){}askMove(d);return true;}
@@ -5162,10 +5327,10 @@ let _kept=false;function keepStorage(){if(_kept)return;_kept=true;try{if(navigat
 /* ═══ BACK ═══ on the phone the back gesture closes what is open instead of leaving the page */
 (function(){
   const byId=i=>document.getElementById(i),is=(i,c)=>byId(i).classList.contains(c||"show");
-  const top=()=>is("move-modal")?closeMove:is("review-modal")?closeReviewSession:is("tutorial")?endTutorial:document.querySelector(".hdd.open")?closeAllHdd:is("search-wrap","open")?closeSearch:is("track-screen")&&hasWelcomed()?closeWelcome:is("panel","open")?closePanel:null;
+  const top=()=>BACKUP.isOpen()?BACKUP.shut:REC.isOpen()?REC.close:is("move-modal")?closeMove:is("review-modal")?closeReviewSession:is("tutorial")?endTutorial:document.querySelector(".hdd.open")?closeAllHdd:is("search-wrap","open")?closeSearch:is("track-screen")&&hasWelcomed()?closeWelcome:is("panel","open")?closePanel:null;
   const phone=matchMedia("(pointer:coarse)").matches; let layer=false,own=false;
   const check=()=>{ if(!phone)return; const o=!!top(); try{ if(o&&!layer){history.replaceState({base:1},"");history.pushState(null,"");layer=true;} else if(!o&&layer){layer=false;own=true;history.back();} }catch(e){layer=false;} };
-  const mo=new MutationObserver(check); ["move-modal","review-modal","tutorial","search-wrap","track-screen","panel"].concat([...document.querySelectorAll(".hdd")].map(e=>e.id)).forEach(i=>mo.observe(byId(i),{attributes:true,attributeFilter:["class"]}));
+  window._layer=check; REC.make(); const mo=new MutationObserver(check); ["move-modal","rec-modal","review-modal","tutorial","search-wrap","track-screen","panel"].concat([...document.querySelectorAll(".hdd")].map(e=>e.id)).forEach(i=>mo.observe(byId(i),{attributes:true,attributeFilter:["class"]}));
   addEventListener("popstate",e=>{ if(!(e.state&&e.state.base))return; if(own){own=false;try{history.replaceState(null,"",location.pathname+location.search);}catch(x){}return;} layer=false; const f=top(); if(f)f(); check(); });
   addEventListener("hashchange",()=>{ if(history.state&&history.state.base)return; if(!moveFromHash()&&/^#book=/.test(location.hash)){const n=location.hash;if(!_currentPanelBook||"#book="+idOf(_currentPanelBook)!==n)openFromHash();} });
 })();
@@ -5225,10 +5390,9 @@ function openFromHash(from){
   openByName(found.data.name);
 }
 // open deep link after splash/welcome settle
+if(START==="#review"||START==="#hifz"){try{history.replaceState(null,"",location.pathname+location.search);}catch(e){} setTimeout(()=>{if(!hasWelcomed())return;setView("hifz");if(START==="#review"&&getDueReviews().length)setTimeout(openReviewSession,500);},2300);}
 if(START.indexOf("book=")>-1){setTimeout(()=>openFromHash(START),2300);}
-BACKUP.start({key:"talib_backup",text:{de:"Sichere deinen Fortschritt",en:"Back up your progress"},save:exportProgress,
-  has:()=>Object.keys(progressData).length>0,count:()=>Object.values(progressData).filter(v=>v==="finished").length,
-  busy:()=>_waiting||!!document.querySelector("#tutorial.show,#track-screen.show,#review-modal.show,#move-modal.show,#panel.open,#search-wrap.open,.hdd.open,#progress-panel.open")||(document.getElementById("splash")||{}).offsetHeight>0});
+BACKUP.start({late:2600,layer:()=>window._layer&&_layer(),busy:()=>_waiting||!!document.querySelector("#tutorial.show,#track-screen.show,#review-modal.show,#move-modal.show,#panel.open,#search-wrap.open,.hdd.open,#progress-panel.open,#rec-modal.show")||(document.getElementById("splash")||{}).offsetHeight>0});
 if(_waiting)setTimeout(()=>{if(START!=="#install"){moveFromHash(START);return;}try{history.replaceState(null,"",location.pathname+location.search);}catch(e){}installFromLink();},1700);
 
 /* ── #10 PWA: inline manifest + offline service worker ── */
