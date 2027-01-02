@@ -851,8 +851,8 @@ body.overlay-open #review-badge .rv-icon{animation-play-state:paused}
   .sp-en{font-size:13.5px;letter-spacing:0.06em;max-width:86vw;text-align:center;line-height:1.7;padding:0 12px}
   .track-bism{max-width:92vw;line-height:1.15;font-size:clamp(14px,4vw,22px)}
   /* ── DROPDOWN MENUS → centered modal cards (never cut off) ── */
-  #hdd-scrim.show{display:block;position:fixed;inset:0;z-index:195;
-    background:var(--b65);animation:dtFade .22s ease}
+  #hdd-scrim{display:block;position:fixed;inset:0;z-index:195;background:var(--b65);opacity:0;visibility:hidden;transition:opacity .24s ease,visibility 0s .24s}
+  #hdd-scrim.show{opacity:1;visibility:visible;transition-delay:0s}
   /* Centered card WITHOUT transform — a transform on a position:fixed element
      breaks touch hit-testing in the iOS in-app browser, making the options
      untappable. So we centre with left/right margins instead. */
@@ -901,7 +901,7 @@ body::before,body::after{display:none}
 .hbtn .ic{width:40px;height:40px;color:var(--t22)}.seg .ic{width:40px;height:36px}.hbtn .ic svg{width:20px;height:20px}
 #madhab-badge{padding:9px 12px;border-radius:10px;letter-spacing:.05em}
 #breadcrumb{top:72px;left:20px;font-size:16px;letter-spacing:.02em;text-transform:none;max-width:60vw}
-#canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;transform:none;will-change:auto}
+#canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;transform:none;will-change:auto;animation:dtFade .3s ease}#listview,#hifzview{transition:opacity .2s ease,display .2s allow-discrete}#listview:not(.show),#hifzview:not(.show){opacity:0;pointer-events:none}@media(prefers-reduced-motion:reduce){#canvas{animation:none}#hdd-scrim,#listview,#hifzview{transition:none!important}}
 #hint{color:var(--t23);letter-spacing:.02em;text-transform:none}
 #progress-panel{min-width:266px;padding:14px 16px;border-radius:14px;background:var(--b69)}
 .prog-label{width:auto;min-width:96px;letter-spacing:.02em}.prog-track{height:6px;border-radius:3px}.prog-pct{width:38px}
